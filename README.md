@@ -64,6 +64,15 @@
 - Phone's IP inside Termux - `ip -4 addr show wlan0 | grep inet`
 - Serve the current folder over Wi-Fi - `python3 -m http.server 8080`
 
+## More Lists
+
+- [OSINT & Forensics](osint-forensics.md) - Domains, usernames, metadata, memory and mobile forensics.
+- [CAN Bus](canbus.md) - SocketCAN, DBC decoding, ISO-TP/UDS, ICSim.
+- [Embedded](embedded.md) - Serial, AVR, ESP32, STM32, Rust, embedded Linux, Altera FPGA.
+- [Time & Watchdog](time-and-watchdog.md) - NVIDIA PTP and AMD watchdog timers.
+- [NASA & Space](nasa-space.md) - NASA/JPL APIs, F Prime, cFS, Open MCT.
+- [Stack Check](stack-check.sh) - Parallel status check for the Mobile Dev + OSINT stack.
+
 ## Contributing
 
 One line per entry: a short description, a dash, then the command in backticks. Test it before you PR it. Nothing destructive without a warning.

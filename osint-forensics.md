@@ -1,0 +1,81 @@
+# Awesome OSINT & Forensics One-Liners [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
+
+> One command, one clue. Open-source intelligence and digital forensics one-liners for investigators, blue teams, and the curious. Curated by RoZel-RoSel (K2 King) of NEXT Nexus.
+
+**Use responsibly.** Only investigate public data, your own devices, or systems you are authorized to test. Respect local law and privacy.
+
+## Contents
+
+- [Domains and DNS](#domains-and-dns)
+- [People and Usernames](#people-and-usernames)
+- [Web History](#web-history)
+- [Files and Metadata](#files-and-metadata)
+- [Hashing and Evidence](#hashing-and-evidence)
+- [Memory Forensics](#memory-forensics)
+- [Mobile Forensics](#mobile-forensics)
+- [Network Forensics](#network-forensics)
+- [Resources](#resources)
+
+## Domains and DNS
+
+- Who owns a domain - `whois example.com | grep -Ei 'registrar|creation|expiry|name server'`
+- All DNS records at once - `for t in A AAAA MX NS TXT; do dig +short example.com $t; done`
+- Subdomains from cert logs - `curl -s 'https://crt.sh/?q=%25.example.com&output=json' | jq -r '.[].name_value' | sort -u`
+- Emails and hosts from public sources - `theHarvester -d example.com -b duckduckgo,crtsh`
+
+## People and Usernames
+
+- Find a username across sites - `sherlock someusername --print-found`
+- Check which sites an email is registered on - `holehe someone@example.com --only-used`
+
+## Web History
+
+- Archived URLs for a domain - `echo example.com | waybackurls | sort -u > urls.txt`
+- Snapshot list from the Wayback Machine - `curl -s 'http://web.archive.org/cdx/search/cdx?url=example.com&output=txt&limit=20'`
+
+## Files and Metadata
+
+- All metadata in a photo - `exiftool photo.jpg`
+- GPS coordinates only - `exiftool -gpslatitude -gpslongitude -n photo.jpg`
+- Strip metadata before you share - `exiftool -all= -overwrite_original photo.jpg`
+- Readable text inside a binary - `strings -n 8 suspicious.bin | less`
+- Hidden files inside a file - `binwalk -e firmware.bin`
+- What a file really is - `file mystery.dat`
+
+## Hashing and Evidence
+
+- Hash every file in a folder - `find evidence/ -type f -exec sha256sum {} + > hashes.sha256`
+- Verify nothing changed - `sha256sum -c hashes.sha256`
+- Bit-for-bit disk image - `sudo dd if=/dev/sdX of=disk.img bs=4M conv=noerror,sync status=progress`
+
+## Memory Forensics
+
+- Running processes from a RAM dump - `vol -f mem.raw windows.pslist`
+- Network connections in a dump - `vol -f mem.raw windows.netscan`
+
+## Mobile Forensics
+
+- Scan an iPhone backup for spyware - `mvt-ios check-backup --output results/ /path/to/backup`
+- Scan an Android phone over ADB - `mvt-android check-adb --output results/`
+- List installed Android apps - `adb shell pm list packages -3`
+
+## Network Forensics
+
+- Top talkers in a capture - `tshark -r capture.pcap -q -z conv,ip`
+- DNS lookups in a capture - `tshark -r capture.pcap -Y dns -T fields -e dns.qry.name | sort | uniq -c | sort -rn`
+- Service scan on your own host - `nmap -sV -T4 192.168.1.10`
+
+## Resources
+
+- [Awesome OSINT](https://github.com/jivoi/awesome-osint) - The big community OSINT directory.
+- [Awesome Forensics](https://github.com/cugu/awesome-forensics) - Forensic analysis tools and resources.
+- [FBI-tools](https://github.com/danieldurnea/FBI-tools) - OSINT and investigative tool collection.
+- [Mobile Verification Toolkit](https://github.com/mvt-project/mvt) - Amnesty's spyware checker for phones.
+
+## Contributing
+
+One line per entry: a short description, a dash, then the command in backticks. Test it first. No tools for stalking, doxxing, or unauthorized access.
+
+## License
+
+[![CC0](https://licensebuttons.net/p/zero/1.0/88x31.png)](https://creativecommons.org/publicdomain/zero/1.0/)
