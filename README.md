@@ -71,7 +71,7 @@
 - [Embedded](embedded.md) - Serial, AVR, ESP32, STM32, Rust, embedded Linux, Altera FPGA.
 - [Time & Watchdog](time-and-watchdog.md) - NVIDIA PTP and AMD watchdog timers.
 - [NASA & Space](nasa-space.md) - NASA/JPL APIs, F Prime, cFS, Open MCT.
-- [Stack Check](stack-check.sh) - Parallel status check for the Mobile Dev + OSINT stack.
+- [Stack Check](stack-check.sh) - Parallel status check for the Mobile Dev + OSINT stack. `sh stack-check.sh` shows failures only; `-v` lists everything with a count per status.
 
 ## Contributing
 
