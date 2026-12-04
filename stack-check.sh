@@ -8,10 +8,13 @@
 #                           (WAF tier also passes 403~); exits 1 if anything fails, so `sh stack-check.sh && git push` works as a gate
 #   sh stack-check.sh -v    verbose: every endpoint sorted, then a count per status
 
-SITES="amd.com/en/developer.html packaging.python.org docs.github.com developer.ibm.com/open/projects codebrowser.dev ds100.org scikit-learn.org pytorch.org/blog tomstafford.github.io/psy6422 datatracker.ietf.org quicwg.org dblp.org en.wikichip.org fuse.wikichip.org engineering.fb.com archive.org"
+SITES="amd.com/en/developer.html packaging.python.org docs.github.com developer.ibm.com/open/projects codebrowser.dev ds100.org scikit-learn.org pytorch.org/blog tomstafford.github.io/psy6422 datatracker.ietf.org quicwg.org engineering.fb.com archive.org"
 
-# WAF-protected: block scripted curl even when healthy, so 403/466 count as a pass (shown as 403~)
-WAF="intel.com/research researchgate.net siliconprawn.org pastraiser.com vault.fbi.gov dni.gov/nctc"
+# WAF-protected: block scripted curl even when healthy, so 403/466 and Anubis 202 count as a pass (shown as 403~ / 202~)
+WAF="dblp.org intel.com/research researchgate.net siliconprawn.org pastraiser.com vault.fbi.gov dni.gov/nctc"
+
+# Soft-warn: reset scripted connections (curl exit 56); reported, never fail the gate
+WARN="en.wikichip.org fuse.wikichip.org"
 
 # Databus site + the awesome-one-liners files it links to
 D=nextnexus-cyber.github.io
@@ -27,7 +30,11 @@ probe() {
 
 check() {
   probe "$SITES"
-  probe "$WAF" | sed -E 's/^(403|466)\*? /403~ /'
+  probe "$WAF" | sed -E 's/^(403|466)\*? /403~ /; s/^202\*? /202~ /'
+}
+
+warn() {
+  probe "$WARN" | grep -Ev '^200\*? ' | sed 's/$/  (warn only)/' >&2
 }
 
 check404() {
@@ -36,10 +43,12 @@ check404() {
 }
 
 if [ "$1" = "-v" ]; then
+  warn
   check404
   check | sort -k1,1 | awk '{print; c[$1]++} END {print "---"; for (k in c) print c[k], k}'
 else
-  out=$( { check | grep -Ev '^(200\*?|403~) ' | sort -k1,1; check404; } )
+  warn
+  out=$( { check | grep -Ev '^(200\*?|403~|202~) ' | sort -k1,1; check404; } )
   [ -z "$out" ] && exit 0
   printf '%s\n' "$out"
   exit 1
