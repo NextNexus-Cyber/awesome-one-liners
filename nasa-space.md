@@ -26,7 +26,7 @@ Needs `curl` and `jq`. `DEMO_KEY` works for testing; get a free key at api.nasa.
 ## Earth and Space Weather
 
 - Open natural events on Earth (EONET) - `curl -s "https://eonet.gsfc.nasa.gov/api/v3/events?status=open&limit=5" | jq -r '.events[].title'`
-- Recent solar flares (DONKI) - `curl -s "https://api.nasa.gov/DONKI/FLR?api_key=DEMO_KEY" | jq -r '.[-5:][] | "\(.beginTime) \(.classType)"'`
+- Recent solar flares (DONKI) - `curl -s "https://ccmc.gsfc.nasa.gov/DONKI-API/get/FLR" | jq -r '.[-5:][] | "\(.beginTime) \(.classType)"'`
 - Recent coronal mass ejections - `curl -s "https://api.nasa.gov/DONKI/CME?api_key=DEMO_KEY" | jq -r '.[-5:][].startTime'`
 
 ## Asteroids and Fireballs (JPL)
