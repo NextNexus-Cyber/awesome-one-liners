@@ -39,6 +39,8 @@
 - Send an extended-ID frame - `cansend can0 18FF50E5#0102030405060708`
 - Random traffic for testing - `cangen vcan0 -g 10 -I r -L 8`
 - Replay a log onto vcan - `canplayer -I candump-*.log vcan0=can0`
+- Fixed-ID periodic generator every 50 ms - `cangen can0 -g 50 -I 123 -L 8 -D DEADBEEFCAFED00D`
+- Kernel cyclic (BCM) frame every 100 ms - `python3 -c 'import can, time; b = can.Bus("can0", interface="socketcan"); b.send_periodic(can.Message(arbitration_id=0x123, data=[0x11,0x22,0x33,0x44,0x55,0x66,0x77,0x88]), 0.1); time.sleep(60)'`
 
 ## DBC Decoding
 
@@ -46,6 +48,9 @@
 - Decode live traffic - `candump can0 | python3 -m cantools decode vehicle.dbc`
 - Plot signals from a log - `cat candump.log | python3 -m cantools plot vehicle.dbc`
 - Convert DBC to KCD - `canconvert vehicle.dbc vehicle.kcd`
+- Live decoded-signal monitor (TUI) - `cantools monitor -c can0 vehicle.dbc`
+- Generate C pack/unpack source from a DBC - `cantools generate_c_source vehicle.dbc`
+- Encode a named message and send it - `python3 -c 'import cantools, can; db = cantools.database.load_file("vehicle.dbc"); m = db.get_message_by_name("EngineData"); can.Bus("vcan0", interface="socketcan").send(can.Message(arbitration_id=m.frame_id, data=m.encode({"EngineSpeed": 2500, "EngineTemp": 90})))'`
 
 ## ISO-TP and UDS Diagnostics
 
@@ -53,12 +58,16 @@
 - Send a UDS session request - `echo 10 03 | isotpsend -s 7E0 -d 7E8 can0`
 - Read the response - `isotprecv -s 7E0 -d 7E8 -l can0`
 - OBD-II engine RPM request - `cansend can0 7DF#02010C0000000000`
+- Read the ECU VIN (UDS 0x22 F190) - `echo 22 F1 90 | isotpsend -s 7E0 -d 7E8 can0`
+- Hard-reset an ECU (UDS 0x11 01) - `echo 11 01 | isotpsend -s 7E0 -d 7E8 can0`
+- Hold a session open with TesterPresent - `while sleep 2; do cansend can0 7E0#023E800000000000; done`
 
 ## Simulation and Security
 
 - Run the ICSim dashboard - `./icsim vcan0 & ./controls vcan0`
 - Caring Caribou listener - `caringcaribou -i vcan0 listener`
 - Find UDS ECUs on your bench - `caringcaribou -i vcan0 uds discovery`
+- Enumerate supported UDS services - `caringcaribou -i vcan0 uds services 0x7e0 0x7e8`
 
 ## CAN over Ethernet
 
