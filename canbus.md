@@ -1,6 +1,6 @@
 # Awesome CAN Bus One-Liners [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
 
-> One command, one frame. Controller Area Network one-liners for Linux SocketCAN, Python, and open hardware. Curated by RoZel-RoSel (K2 King) of NEXT Nexus.
+> One command, one frame. Controller Area Network one-liners for Linux SocketCAN, Python, and open hardware. Curated by RoZel-RoSle (K2 King) of NEXT Nexus.
 
 **Safety first.** Practice on a virtual bus or your own bench. Never inject frames into a moving vehicle or a car you don't own.
 

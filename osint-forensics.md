@@ -1,6 +1,6 @@
 # Awesome OSINT & Forensics One-Liners [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
 
-> One command, one clue. Open-source intelligence and digital forensics one-liners for investigators, blue teams, and the curious. Curated by RoZel-RoSel (K2 King) of NEXT Nexus.
+> One command, one clue. Open-source intelligence and digital forensics one-liners for investigators, blue teams, and the curious. Curated by RoZel-RoSle (K2 King) of NEXT Nexus.
 
 **Use responsibly.** Only investigate public data, your own devices, or systems you are authorized to test. Respect local law and privacy.
 

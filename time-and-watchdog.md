@@ -1,6 +1,6 @@
 # Awesome Time & Watchdog One-Liners [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
 
-> Keep time exact. Keep the box alive. PTP sync on NVIDIA networking and watchdog timers on AMD silicon, one command at a time. Curated by RoZel-RoSel (K2 King) of NEXT Nexus.
+> Keep time exact. Keep the box alive. PTP sync on NVIDIA networking and watchdog timers on AMD silicon, one command at a time. Curated by RoZel-RoSle (K2 King) of NEXT Nexus.
 
 Interface names, devices, and timeouts are examples. Swap in yours.
 

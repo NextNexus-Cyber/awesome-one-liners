@@ -1,6 +1,6 @@
 # Awesome NASA & Space One-Liners [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
 
-> One command, one orbit. NASA and JPL data, flight software, and mission tools straight from the terminal. Curated by RoZel-RoSel (K2 King) of NEXT Nexus.
+> One command, one orbit. NASA and JPL data, flight software, and mission tools straight from the terminal. Curated by RoZel-RoSle (K2 King) of NEXT Nexus.
 
 Needs `curl` and `jq`. `DEMO_KEY` works for testing; get a free key at api.nasa.gov for higher limits.
 

@@ -1,6 +1,6 @@
 # Awesome Embedded One-Liners [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
 
-> One command, one board. Embedded one-liners for microcontrollers, bare metal, embedded Linux, and FPGA. Curated by RoZel-RoSel (K2 King) of NEXT Nexus.
+> One command, one board. Embedded one-liners for microcontrollers, bare metal, embedded Linux, and FPGA. Curated by RoZel-RoSle (K2 King) of NEXT Nexus.
 
 Ports, chips, and addresses are examples. Swap in yours.
 
