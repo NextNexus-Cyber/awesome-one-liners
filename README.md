@@ -1,6 +1,6 @@
 # Awesome One-Liners [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
 
-> One command, one job. Battle-tested shell one-liners for Linux sysadmins, edge boxes, and bare metal. Curated by RoZel-RoSle (K2 King) of NEXT Nexus.
+> One command, one job. Battle-tested shell one-liners for Linux sysadmins, edge boxes, and bare metal. Curated by RoZel-RoSle (K2 King), NextNexus-Cyber maintainer and the producer behind The Mafia Kiss.
 
 ## Contents
 
