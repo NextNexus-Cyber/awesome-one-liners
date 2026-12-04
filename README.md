@@ -12,6 +12,7 @@
 - [Disks and Files](#disks-and-files)
 - [Processes and Logs](#processes-and-logs)
 - [Android and Andronix](#android-and-andronix)
+- [Quick Launcher (Termux + fzf)](#quick-launcher-termux--fzf)
 
 ## Networking and DHCP
 
@@ -83,6 +84,62 @@
 - [Time & Watchdog](time-and-watchdog.md) - linuxptp, chrony PHC refclocks, NVIDIA PTP, and AMD watchdog timers.
 - [NASA & Space](nasa-space.md) - NASA/JPL APIs, F Prime, cFS, Open MCT.
 - [Stack Check](stack-check.sh) - Parallel status check for the Mobile Dev + OSINT stack. `sh stack-check.sh` shows failures only; `-v` lists everything with a count per status.
+
+## Quick Launcher (Termux + fzf)
+
+Fuzzy-search every one-liner in these lists and drop your pick onto the prompt, ready to edit before you run it.
+
+```sh
+pkg install -y git fzf termux-api
+git clone https://github.com/NextNexus-Cyber/awesome-one-liners ~/awesome-one-liners
+```
+
+Add to `~/.zshrc` (or `~/.bashrc`):
+
+```sh
+oneliner() {
+  local dir="${ONELINER_DIR:-$HOME/awesome-one-liners}" picked cmd
+  picked=$(
+    awk -F ' - `' '/^- .* - `.*`$/ {
+        f = FILENAME; sub(/^.*\//, "", f); sub(/\.md$/, "", f)
+        printf "[%s] %s\t%s\n", f, substr($1, 3), substr($2, 1, length($2) - 1)
+      }' "$dir"/*.md |
+    fzf --delimiter='\t' --with-nth=1 --query="$*" \
+        --preview='printf "%s\n" {2}' --preview-window=down:4:wrap \
+        --prompt='one-liner > '
+  ) || return
+  cmd=${picked#*$'\t'}
+  command -v termux-clipboard-set >/dev/null 2>&1 && printf '%s' "$cmd" | termux-clipboard-set
+  if [ -n "$ZSH_VERSION" ] && [ -z "$ONELINER_PRINT" ]; then
+    print -z -- "$cmd"
+  else
+    printf '%s\n' "$cmd"
+  fi
+}
+
+if [ -n "$ZSH_VERSION" ]; then
+  _oneliner_widget() {
+    local cmd
+    cmd=$(ONELINER_PRINT=1 oneliner </dev/tty)
+    [ -n "$cmd" ] && LBUFFER+=$cmd
+    zle reset-prompt
+  }
+  zle -N _oneliner_widget
+  bindkey '^O' _oneliner_widget
+elif [ -n "$BASH_VERSION" ]; then
+  _oneliner_bash() {
+    local cmd
+    cmd=$(ONELINER_PRINT=1 oneliner </dev/tty)
+    READLINE_LINE="${READLINE_LINE:0:READLINE_POINT}$cmd${READLINE_LINE:READLINE_POINT}"
+    READLINE_POINT=$((READLINE_POINT + ${#cmd}))
+  }
+  bind -x '"\C-o": _oneliner_bash'
+fi
+```
+
+* `oneliner` searches all lists (`oneliner crt.sh` pre-fills the search), copies the pick to the Android clipboard when Termux:API is installed, and stages it on the prompt in Zsh or prints it in Bash.
+* `Ctrl+O` inserts the pick at your cursor mid-command, handy after a `|`.
+* Update the lists with `git -C ~/awesome-one-liners pull -q`.
 
 ## Contributing
 
