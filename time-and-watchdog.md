@@ -9,6 +9,7 @@ Interface names, devices, and timeouts are examples. Swap in yours.
 - [PTP: Check the Hardware](#ptp-check-the-hardware)
 - [PTP: Sync with linuxptp](#ptp-sync-with-linuxptp)
 - [PTP: Monitor and Debug](#ptp-monitor-and-debug)
+- [PTP: chrony and PHC Refclocks](#ptp-chrony-and-phc-refclocks)
 - [PTP: NVIDIA ConnectX and Spectrum](#ptp-nvidia-connectx-and-spectrum)
 - [Watchdog: AMD x86 (sp5100_tco)](#watchdog-amd-x86-sp5100_tco)
 - [Watchdog: systemd](#watchdog-systemd)
@@ -39,6 +40,16 @@ Interface names, devices, and timeouts are examples. Swap in yours.
 - Sync status - `sudo pmc -u -b 0 'GET TIME_STATUS_NP'`
 - Sniff PTP over UDP - `sudo tcpdump -ni eth0 udp port 319 or udp port 320`
 - Sniff PTP over L2 - `sudo tcpdump -ni eth0 ether proto 0x88f7`
+- Port state and delay mechanism - `sudo pmc -u -b 0 'GET PORT_DATA_SET'`
+- Local clock class and accuracy - `sudo pmc -u -b 0 'GET DEFAULT_DATA_SET'`
+- Discipline a PHC from a 1PPS pin (pin set up in ts2phc.cfg) - `sudo ts2phc -c eth0 -s generic -m`
+
+## PTP: chrony and PHC Refclocks
+
+- Offset, skew, and stratum - `chronyc tracking`
+- Sources and refclocks, explained - `chronyc sources -v`
+- Hardware vs kernel timestamps per source - `sudo chronyc ntpdata`
+- Use the NIC clock as a refclock (reconfigures chrony) - `echo 'refclock PHC /dev/ptp0 poll 3 dpoll -2 offset 0' | sudo tee -a /etc/chrony/chrony.conf && sudo systemctl restart chrony`
 
 ## PTP: NVIDIA ConnectX and Spectrum
 
@@ -55,6 +66,7 @@ Interface names, devices, and timeouts are examples. Swap in yours.
 - Find a blacklist line - `grep -rn sp5100_tco /lib/modprobe.d /etc/modprobe.d`
 - Watchdog devices - `ls -l /dev/watchdog*`
 - Timeout and status - `sudo wdctl`
+- Set a 15 s hardware timeout (reconfigures the watchdog) - `sudo wdctl -s 15 /dev/watchdog0`
 
 ## Watchdog: systemd
 
@@ -74,6 +86,7 @@ Interface names, devices, and timeouts are examples. Swap in yours.
 - Which watchdog block this is - `cat /sys/class/watchdog/watchdog0/identity`
 - Current timeout in seconds - `cat /sys/class/watchdog/watchdog0/timeout`
 - Boot reason after a reset - `cat /sys/class/watchdog/watchdog0/bootstatus`
+- Seconds left before it bites - `cat /sys/class/watchdog/watchdog0/timeleft`
 
 ## Watchdog: Windows BSOD Triage
 
