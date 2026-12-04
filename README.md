@@ -26,12 +26,19 @@
 - Confirm TFTP is serving - `tftp 127.0.0.1 -c get pxelinux.0 && ls -l pxelinux.0`
 - Watch netboot requests - `sudo journalctl -fu tftpd-hpa`
 - One-shot DHCP+TFTP with dnsmasq - `sudo dnsmasq -d --port=0 --enable-tftp --tftp-root=/srv/tftp --dhcp-range=192.168.1.100,192.168.1.200 --dhcp-boot=pxelinux.0`
+- Write a minimal PXELINUX menu (overwrites default) - `printf 'DEFAULT linux\nLABEL linux\n  KERNEL vmlinuz\n  APPEND initrd=initrd ip=dhcp\n' | sudo tee /srv/tftp/pxelinux.cfg/default`
+- Pull kernel and initrd out of a live ISO - `7z e -o/srv/tftp ubuntu.iso casper/vmlinuz casper/initrd`
+- Watch raw TFTP requests - `sudo tcpdump -ni eth0 udp port 69 -vv`
 
 ## Clustering
 
 - Pacemaker cluster status - `sudo pcs status --full`
 - Run a command on every node - `for h in node1 node2 node3; do ssh "$h" uptime; done`
 - Check corosync rings - `sudo corosync-cfgtool -s`
+- Single-node k3s server - `curl -sfL https://get.k3s.io | sh -`
+- Node join token on the server - `sudo cat /var/lib/rancher/k3s/server/node-token`
+- Join an edge worker - `curl -sfL https://get.k3s.io | K3S_URL=https://10.0.0.1:6443 K3S_TOKEN=<node-token> sh -`
+- Node readiness and load - `sudo k3s kubectl get nodes -o wide && sudo k3s kubectl top nodes`
 
 ## Time Sync (PTP)
 
@@ -63,13 +70,17 @@
 - Update everything in Termux - `pkg update -y && pkg upgrade -y`
 - Phone's IP inside Termux - `ip -4 addr show wlan0 | grep inet`
 - Serve the current folder over Wi-Fi - `python3 -m http.server 8080`
+- Distros you can install without root - `proot-distro list`
+- Install and enter Ubuntu - `proot-distro install ubuntu && proot-distro login ubuntu`
+- Phone storage inside the distro - `proot-distro login ubuntu --shared-tmp --bind /sdcard:/mnt/sdcard`
+- Keep servers alive when the screen sleeps - `termux-wake-lock`
 
 ## More Lists
 
 - [OSINT & Forensics](osint-forensics.md) - Domains, usernames, metadata, memory and mobile forensics.
 - [CAN Bus](canbus.md) - SocketCAN, DBC decoding, ISO-TP/UDS, ICSim.
-- [Embedded](embedded.md) - Serial, AVR, ESP32, STM32, Rust, embedded Linux, Altera FPGA.
-- [Time & Watchdog](time-and-watchdog.md) - NVIDIA PTP and AMD watchdog timers.
+- [Embedded](embedded.md) - Serial, AVR, ESP32, STM32, OpenOCD, Rust, embedded Linux, Altera and open-source FPGA, sigrok.
+- [Time & Watchdog](time-and-watchdog.md) - linuxptp, chrony PHC refclocks, NVIDIA PTP, and AMD watchdog timers.
 - [NASA & Space](nasa-space.md) - NASA/JPL APIs, F Prime, cFS, Open MCT.
 - [Stack Check](stack-check.sh) - Parallel status check for the Mobile Dev + OSINT stack. `sh stack-check.sh` shows failures only; `-v` lists everything with a count per status.
 
