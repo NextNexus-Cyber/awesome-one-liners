@@ -22,7 +22,7 @@
 - All DNS records at once - `for t in A AAAA MX NS TXT; do dig +short example.com $t; done`
 - Subdomains from cert logs - `curl -s 'https://crt.sh/?q=%25.example.com&output=json' | jq -r '.[].name_value' | sort -u`
 - Emails and hosts from public sources - `theHarvester -d example.com -b duckduckgo,crtsh`
-- Check every site in your stack at once - `printf '%s\n' site1 site2 | xargs -P 8 -I{} curl -sLA 'Mozilla/5.0' -o /dev/null -m 10 -w '%{http_code}  {}\n' https://{}`
+- Check every site in your stack in parallel batches, with HTTP fallback - `printf '%s\n' site1 site2 | xargs -P 8 -I{} sh -c 'u="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36"; c=$(curl -sLA "$u" -o /dev/null -m 10 -w "%{http_code}" "https://$1"); [ "$c" = 000 ] && c="$(curl -sLA "$u" -o /dev/null -m 10 -w "%{http_code}" "http://$1")*"; printf "%-5s %s\n" "$c" "$1"' _ {} | sort`
 
 ## People and Usernames
 
