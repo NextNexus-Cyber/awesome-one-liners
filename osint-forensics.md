@@ -22,6 +22,7 @@
 - All DNS records at once - `for t in A AAAA MX NS TXT; do dig +short example.com $t; done`
 - Subdomains from cert logs - `curl -s 'https://crt.sh/?q=%25.example.com&output=json' | jq -r '.[].name_value' | sort -u`
 - Emails and hosts from public sources - `theHarvester -d example.com -b duckduckgo,crtsh`
+- Check every site in your stack at once - `printf '%s\n' site1 site2 | xargs -P 8 -I{} curl -sLA 'Mozilla/5.0' -o /dev/null -m 10 -w '%{http_code}  {}\n' https://{}`
 
 ## People and Usernames
 
