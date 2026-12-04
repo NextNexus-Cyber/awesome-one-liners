@@ -15,6 +15,8 @@ Ports, chips, and addresses are examples. Swap in yours.
 - [I2C and GPIO on Linux](#i2c-and-gpio-on-linux)
 - [Embedded Linux](#embedded-linux)
 - [FPGA (Intel/Altera)](#fpga-intelaltera)
+- [RTL Lint and Open-Source FPGA](#rtl-lint-and-open-source-fpga)
+- [Logic Analyzers (sigrok)](#logic-analyzers-sigrok)
 - [Resources](#resources)
 
 ## Serial Consoles
@@ -44,6 +46,9 @@ Ports, chips, and addresses are examples. Swap in yours.
 - Flash a bin to STM32 - `st-flash write firmware.bin 0x08000000`
 - Program, verify, reset with OpenOCD - `openocd -f interface/stlink.cfg -f target/stm32f4x.cfg -c "program firmware.elf verify reset exit"`
 - Attach GDB to OpenOCD - `arm-none-eabi-gdb firmware.elf -ex 'target extended-remote :3333'`
+- Flash a raw .bin to an RP2040 at XIP base (erases the sectors it writes) - `openocd -f interface/cmsis-dap.cfg -f target/rp2040.cfg -c "adapter speed 5000; init; reset halt; flash write_image erase firmware.bin 0x10000000; reset run; exit"`
+- Dump 256 KB of STM32 flash to a file - `openocd -f interface/stlink.cfg -f target/stm32f4x.cfg -c "init; halt; dump_image dump.bin 0x08000000 0x40000; exit"`
+- Autoprobe JTAG TAP IDCODEs, no target config - `openocd -f interface/ftdi/olimex-arm-usb-tiny-h.cfg -c "adapter speed 1000; init; scan_chain; exit"`
 - List DFU devices - `dfu-util -l`
 - Flash over USB DFU - `dfu-util -a 0 -s 0x08000000:leave -D firmware.bin`
 
@@ -80,6 +85,21 @@ Ports, chips, and addresses are examples. Swap in yours.
 - See JTAG chain - `jtagconfig`
 - Program a .sof over USB-Blaster - `quartus_pgm -c USB-Blaster -m JTAG -o "p;output_files/top.sof"`
 - Full compile from CLI - `quartus_sh --flow compile top`
+
+## RTL Lint and Open-Source FPGA
+
+- Lint Verilog/SystemVerilog, all warnings - `verilator --lint-only -Wall top.sv`
+- Analyze and elaborate VHDL - `ghdl -a top.vhd && ghdl -e top`
+- Quick synthesis sanity check - `yosys -p "read_verilog top.v; synth -top top"`
+- Flash an iCE40 over FTDI SPI - `iceprog top.bin`
+- Load an ECP5 bitstream on a ULX3S - `openFPGALoader -b ulx3s top.bit`
+
+## Logic Analyzers (sigrok)
+
+- Find connected analyzers - `sigrok-cli --scan`
+- 1M samples at 24 MHz on D0-D3 (fx2lafw) - `sigrok-cli -d fx2lafw --config samplerate=24m --channels D0,D1,D2,D3 --samples 1m -o capture.sr`
+- Decode SPI from a capture - `sigrok-cli -i capture.sr -P spi:clk=D0:mosi=D1:miso=D2:cs=D3`
+- Live-decode UART at 115200 - `sigrok-cli -d fx2lafw --config samplerate=1m --channels D0 --continuous -P uart:rx=D0:baudrate=115200`
 
 ## Resources
 
