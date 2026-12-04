@@ -7,6 +7,8 @@
 ## Contents
 
 - [Domains and DNS](#domains-and-dns)
+- [IP and ASN](#ip-and-asn)
+- [TLS Certificates](#tls-certificates)
 - [People and Usernames](#people-and-usernames)
 - [Web History](#web-history)
 - [Files and Metadata](#files-and-metadata)
@@ -23,6 +25,18 @@
 - Subdomains from cert logs - `curl -s 'https://crt.sh/?q=%25.example.com&output=json' | jq -r '.[].name_value' | sort -u`
 - Emails and hosts from public sources - `theHarvester -d example.com -b duckduckgo,crtsh`
 - Check every site in your stack in parallel batches, with HTTP fallback - `printf '%s\n' site1 site2 | xargs -P 8 -I{} sh -c 'u="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36"; c=$(curl -sLA "$u" -o /dev/null -m 10 -w "%{http_code}" "https://$1"); [ "$c" = 000 ] && c="$(curl -sLA "$u" -o /dev/null -m 10 -w "%{http_code}" "http://$1")*"; printf "%-5s %s\n" "$c" "$1"' _ {} | sort`
+
+## IP and ASN
+
+- ASN, org and location for an IP - `curl -s https://ipinfo.io/8.8.8.8/json | jq '{ip, org, country, city}'`
+- ASN, BGP prefix and AS name via Team Cymru - `whois -h whois.cymru.com " -v 8.8.4.4"`
+- All prefixes registered to an ASN - `whois -h whois.radb.net -- '-i origin AS15169' | awk '/^route6?:/ {print $2}' | sort -u`
+
+## TLS Certificates
+
+- Issuer, validity dates and SANs of a live cert - `echo | openssl s_client -servername example.com -connect example.com:443 2>/dev/null | openssl x509 -noout -subject -issuer -dates -ext subjectAltName`
+- Hostnames listed in a live cert - `echo | openssl s_client -servername example.com -connect example.com:443 2>/dev/null | openssl x509 -noout -ext subjectAltName | grep -oE 'DNS:[^, ]+' | cut -d: -f2 | sort -u`
+- When a cert expires - `echo | openssl s_client -servername example.com -connect example.com:443 2>/dev/null | openssl x509 -noout -enddate`
 
 ## People and Usernames
 
