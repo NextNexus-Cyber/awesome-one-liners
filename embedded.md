@@ -35,9 +35,9 @@ Ports, chips, and addresses are examples. Swap in yours.
 
 ## ESP32 and ESP8266
 
-- Identify the chip - `esptool.py --port /dev/ttyUSB0 chip_id`
-- Wipe flash - `esptool.py --port /dev/ttyUSB0 erase_flash`
-- Write firmware fast - `esptool.py --port /dev/ttyUSB0 --baud 460800 write_flash 0x0 firmware.bin`
+- Identify the chip - `esptool --port /dev/ttyUSB0 chip-id`
+- Wipe flash - `esptool --port /dev/ttyUSB0 erase-flash`
+- Write firmware fast - `esptool --port /dev/ttyUSB0 --baud 460800 write-flash 0x0 firmware.bin`
 - ESP-IDF build, flash, monitor - `idf.py -p /dev/ttyUSB0 flash monitor`
 
 ## STM32 and ARM Cortex-M
@@ -107,7 +107,7 @@ Ports, chips, and addresses are examples. Swap in yours.
 - [awesome-embedded-systems](https://github.com/embedded-boston/awesome-embedded-systems) - RTOS and serialization picks.
 - [Awesome-Embedded](https://github.com/nhivp/Awesome-Embedded) - Learning and reference hub.
 - [awesome-embedded-rust](https://github.com/rust-embedded/awesome-embedded-rust) - no_std crates, HALs, Embassy.
-- [awesome-embedded-linux](https://github.com/fkromer/awesome-embedded-linux) - Yocto, Buildroot, bootloaders.
+- [Awesome-Embedded](https://github.com/nhivp/Awesome-Embedded) - MCUs, RTOS, Embedded Linux, tools.
 
 ## Contributing
 

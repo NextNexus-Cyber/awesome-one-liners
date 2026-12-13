@@ -27,7 +27,7 @@ Needs `curl` and `jq`. `DEMO_KEY` works for testing; get a free key at api.nasa.
 
 - Open natural events on Earth (EONET) - `curl -s "https://eonet.gsfc.nasa.gov/api/v3/events?status=open&limit=5" | jq -r '.events[].title'`
 - Recent solar flares (DONKI) - `curl -s "https://ccmc.gsfc.nasa.gov/DONKI-API/get/FLR" | jq -r '.[-5:][] | "\(.beginTime) \(.classType)"'`
-- Recent coronal mass ejections - `curl -s "https://api.nasa.gov/DONKI/CME?api_key=DEMO_KEY" | jq -r '.[-5:][].startTime'`
+- Recent coronal mass ejections - `curl -s "https://ccmc.gsfc.nasa.gov/DONKI-API/get/CME" | jq -r '.[-5:][].startTime'`
 
 ## Asteroids and Fireballs (JPL)
 
@@ -48,7 +48,7 @@ Needs `curl` and `jq`. `DEMO_KEY` works for testing; get a free key at api.nasa.
 ## ISS
 
 - Where the ISS is now - `curl -s http://api.open-notify.org/iss-now.json | jq .iss_position`
-- Who's in space - `curl -s http://api.open-notify.org/astros.json | jq -r '.people[] | "\(.name) (\(.craft))"'`
+- Who's in space - `curl -s https://corquaid.github.io/international-space-station-APIs/JSON/people-in-space.json | jq -r '.people[] | "\(.name) (\(.spacecraft))"'`
 
 ## Flight Software
 

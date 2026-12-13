@@ -18,6 +18,8 @@
 
 - Show active DHCP leases (ISC) - `grep -E 'lease|hardware|client-hostname' /var/lib/dhcp/dhcpd.leases`
 - Test dhcpd.conf before restart - `dhcpd -t -cf /etc/dhcp/dhcpd.conf`
+- Show active DHCP leases (Kea) - `column -s, -t /var/lib/kea/kea-leases4.csv | less -S`
+- Test Kea config before restart - `kea-dhcp4 -t /etc/kea/kea-dhcp4.conf`
 - Watch DHCP traffic live - `sudo tcpdump -ni eth0 port 67 or port 68 -vv`
 - List listening ports with process - `ss -tulpn`
 - Quick LAN host sweep - `nmap -sn 192.168.1.0/24`
