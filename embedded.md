@@ -105,9 +105,9 @@ Ports, chips, and addresses are examples. Swap in yours.
 
 - [awesome-embedded](https://github.com/memfault/awesome-embedded) - Production firmware libraries.
 - [awesome-embedded-systems](https://github.com/embedded-boston/awesome-embedded-systems) - RTOS and serialization picks.
-- [Awesome-Embedded](https://github.com/nhivp/Awesome-Embedded) - Learning and reference hub.
 - [awesome-embedded-rust](https://github.com/rust-embedded/awesome-embedded-rust) - no_std crates, HALs, Embassy.
 - [Awesome-Embedded](https://github.com/nhivp/Awesome-Embedded) - MCUs, RTOS, Embedded Linux, tools.
+- [Silicon Prawn](https://siliconprawn.org) - Die photos and a chip reverse-engineering wiki.
 
 ## Contributing
 
