@@ -1,4 +1,5 @@
 #!/bin/sh
+set -f  # no filename expansion when the unquoted lists are split
 # MY MOBILE DEV + OSINT STACK 🚀 #UnlockingEndlessPossibilities
 # Parallel status check with browser UA + HTTP fallback (fallbacks marked with *).
 # Runs on Linux, Termux, and Andronix.
